@@ -1,0 +1,2230 @@
+{
+  "carrier_path": {
+    "one_way_delay_ms": 300,
+    "one_way_loss_percent": 0.5,
+    "per_direction_aggregate_kbit_s": 4500
+  },
+  "samples_per_worker": 2,
+  "records": [
+    {
+      "mode": "direct",
+      "carriers": null,
+      "interactive": {
+        "configuration": {
+          "mode": "measure",
+          "socks_port": null,
+          "tls_name": "origin.test",
+          "ca_file": "generated origin.test certificate",
+          "samples": 2,
+          "concurrency": 6,
+          "timeout": 90.0,
+          "reuse": true,
+          "host": "198.18.0.2",
+          "port": 18080,
+          "bytes": 65536
+        },
+        "benchmark_cpu_seconds": 0.04688282800000001,
+        "failure_rate": 0.0,
+        "summary": {
+          "fresh": {
+            "setup_ms": {
+              "median": 1821.3322755000263,
+              "p95": 1830.8092870001929
+            },
+            "ttfb_ms": {
+              "median": 2471.126356000241,
+              "p95": 2528.1811349996133
+            },
+            "completion_ms": {
+              "median": 3801.5701965005064,
+              "p95": 3935.9456419997514
+            },
+            "goodput_mbps": {
+              "median": 0.39412463222534355,
+              "p95": 0.41844659556555447
+            }
+          },
+          "reused": {
+            "setup_ms": {
+              "median": 0.020504500298557105,
+              "p95": 0.029626000468852
+            },
+            "ttfb_ms": {
+              "median": 734.5876865001628,
+              "p95": 837.565423000342
+            },
+            "completion_ms": {
+              "median": 1365.4542735002906,
+              "p95": 1468.4194400006163
+            },
+            "goodput_mbps": {
+              "median": 0.8310600226346445,
+              "p95": 4.297625870905745
+            }
+          }
+        },
+        "samples": [
+          {
+            "worker": 0,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 1812.3572349995811,
+            "ttfb_ms": 2414.405497000189,
+            "completion_ms": 3667.3443559993757,
+            "goodput_mbps": 0.41844659556555447
+          },
+          {
+            "worker": 0,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.021460999960254412,
+            "ttfb_ms": 601.1079959998824,
+            "completion_ms": 723.1027939997148,
+            "goodput_mbps": 4.297625870905745
+          },
+          {
+            "worker": 1,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 1815.7662579997123,
+            "ttfb_ms": 2437.014694000027,
+            "completion_ms": 3720.6772119998277,
+            "goodput_mbps": 0.4084313381814279
+          },
+          {
+            "worker": 1,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.014668000403617043,
+            "ttfb_ms": 669.826311000179,
+            "completion_ms": 1300.7427669999743,
+            "goodput_mbps": 0.8309943337413441
+          },
+          {
+            "worker": 2,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 1819.5765769996797,
+            "ttfb_ms": 2459.726441999919,
+            "completion_ms": 3774.5057720003388,
+            "goodput_mbps": 0.39876501557096483
+          },
+          {
+            "worker": 2,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.019568000425351784,
+            "ttfb_ms": 713.1299350003246,
+            "completion_ms": 1343.9891409998381,
+            "goodput_mbps": 0.83106974585452
+          },
+          {
+            "worker": 3,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 1823.087974000373,
+            "ttfb_ms": 2482.5262700005624,
+            "completion_ms": 3828.634621000674,
+            "goodput_mbps": 0.3894842488797222
+          },
+          {
+            "worker": 3,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.021441000171762425,
+            "ttfb_ms": 756.045438000001,
+            "completion_ms": 1386.919406000743,
+            "goodput_mbps": 0.8310502994147689
+          },
+          {
+            "worker": 4,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 1826.8626970002515,
+            "ttfb_ms": 2505.2133489998596,
+            "completion_ms": 3882.3832389998643,
+            "goodput_mbps": 0.380699580935507
+          },
+          {
+            "worker": 4,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.029626000468852,
+            "ttfb_ms": 799.3610260000423,
+            "completion_ms": 1453.6334040003567,
+            "goodput_mbps": 0.8013298705997767
+          },
+          {
+            "worker": 5,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 1830.8092870001929,
+            "ttfb_ms": 2528.1811349996133,
+            "completion_ms": 3935.9456419997514,
+            "goodput_mbps": 0.3724259259222456
+          },
+          {
+            "worker": 5,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.019226999938837253,
+            "ttfb_ms": 837.565423000342,
+            "completion_ms": 1468.4194400006163,
+            "goodput_mbps": 0.8310765816995217
+          }
+        ]
+      },
+      "bulk": {
+        "configuration": {
+          "mode": "measure",
+          "socks_port": null,
+          "tls_name": "origin.test",
+          "ca_file": "generated origin.test certificate",
+          "samples": 2,
+          "concurrency": 1,
+          "timeout": 90.0,
+          "reuse": true,
+          "host": "198.18.0.2",
+          "port": 18081,
+          "bytes": 1048576
+        },
+        "benchmark_cpu_seconds": 0.09096853999999999,
+        "failure_rate": 0.0,
+        "summary": {
+          "fresh": {
+            "setup_ms": {
+              "median": 1211.1565450004491,
+              "p95": 1211.1565450004491
+            },
+            "ttfb_ms": {
+              "median": 1813.3348430001206,
+              "p95": 1813.3348430001206
+            },
+            "completion_ms": {
+              "median": 5958.814235999853,
+              "p95": 5958.814235999853
+            },
+            "goodput_mbps": {
+              "median": 2.0235555902570472,
+              "p95": 2.0235555902570472
+            }
+          },
+          "reused": {
+            "setup_ms": {
+              "median": 0.050506000661698636,
+              "p95": 0.050506000661698636
+            },
+            "ttfb_ms": {
+              "median": 601.2705530001767,
+              "p95": 601.2705530001767
+            },
+            "completion_ms": {
+              "median": 2977.6134430003367,
+              "p95": 2977.6134430003367
+            },
+            "goodput_mbps": {
+              "median": 3.53004948709209,
+              "p95": 3.53004948709209
+            }
+          }
+        },
+        "samples": [
+          {
+            "worker": 0,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 1211.1565450004491,
+            "ttfb_ms": 1813.3348430001206,
+            "completion_ms": 5958.814235999853,
+            "goodput_mbps": 2.0235555902570472
+          },
+          {
+            "worker": 0,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.050506000661698636,
+            "ttfb_ms": 601.2705530001767,
+            "completion_ms": 2977.6134430003367,
+            "goodput_mbps": 3.53004948709209
+          }
+        ]
+      }
+    },
+    {
+      "mode": "reference-plaintext",
+      "carriers": 1,
+      "interactive": {
+        "configuration": {
+          "mode": "measure",
+          "socks_port": 1080,
+          "tls_name": "origin.test",
+          "ca_file": "generated origin.test certificate",
+          "samples": 2,
+          "concurrency": 6,
+          "timeout": 90.0,
+          "reuse": true,
+          "host": "198.18.0.2",
+          "port": 18080,
+          "bytes": 65536
+        },
+        "benchmark_cpu_seconds": 0.017345269999999996,
+        "failure_rate": 0.0,
+        "summary": {
+          "fresh": {
+            "setup_ms": {
+              "median": 1215.9467219998987,
+              "p95": 1225.5660070004524
+            },
+            "ttfb_ms": {
+              "median": 3097.5471800002197,
+              "p95": 3881.1198630000945
+            },
+            "completion_ms": {
+              "median": 3520.2206535000187,
+              "p95": 4247.077161000561
+            },
+            "goodput_mbps": {
+              "median": 1.1694806117520251,
+              "p95": 8565.957546355254
+            }
+          },
+          "reused": {
+            "setup_ms": {
+              "median": 0.015068500033521559,
+              "p95": 0.018495999938750174
+            },
+            "ttfb_ms": {
+              "median": 1588.721883499602,
+              "p95": 1790.6622250002329
+            },
+            "completion_ms": {
+              "median": 1905.4466534998937,
+              "p95": 1963.225219999913
+            },
+            "goodput_mbps": {
+              "median": 2.0715186828709156,
+              "p95": 4.836098089570706
+            }
+          }
+        },
+        "samples": [
+          {
+            "worker": 0,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 612.337118999676,
+            "ttfb_ms": 1226.7724060002365,
+            "completion_ms": 2457.169356999657,
+            "goodput_mbps": 0.42611288948183274
+          },
+          {
+            "worker": 0,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.013605999811261427,
+            "ttfb_ms": 1790.6622250002329,
+            "completion_ms": 1963.225219999913,
+            "goodput_mbps": 3.038241194185184
+          },
+          {
+            "worker": 1,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 615.257267000743,
+            "ttfb_ms": 2457.085959000324,
+            "completion_ms": 3035.5464480007868,
+            "goodput_mbps": 0.9063505804967439
+          },
+          {
+            "worker": 1,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.01423699995939387,
+            "ttfb_ms": 1384.7564249999778,
+            "completion_ms": 1887.9431159994056,
+            "goodput_mbps": 1.0419353480090279
+          },
+          {
+            "worker": 2,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 1213.7833609995141,
+            "ttfb_ms": 3035.6363979999514,
+            "completion_ms": 3159.3476839998402,
+            "goodput_mbps": 4.2379965236192865
+          },
+          {
+            "worker": 2,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.015900000107649248,
+            "ttfb_ms": 1764.3057510003928,
+            "completion_ms": 1922.950191000382,
+            "goodput_mbps": 3.3047990840399826
+          },
+          {
+            "worker": 3,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 1218.1100830002833,
+            "ttfb_ms": 3159.457962000488,
+            "completion_ms": 3881.093623000197,
+            "goodput_mbps": 0.7265272884015792
+          },
+          {
+            "worker": 3,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.018495999938750174,
+            "ttfb_ms": 1201.255568000306,
+            "completion_ms": 1690.7702250000511,
+            "goodput_mbps": 1.0710363673549268
+          },
+          {
+            "worker": 4,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 1221.5419710000788,
+            "ttfb_ms": 3881.1198630000945,
+            "completion_ms": 3881.1810690003767,
+            "goodput_mbps": 8565.957546355254
+          },
+          {
+            "worker": 4,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.005710999175789766,
+            "ttfb_ms": 1717.4599189993387,
+            "completion_ms": 1825.8712849992662,
+            "goodput_mbps": 4.836098089570706
+          },
+          {
+            "worker": 5,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 1225.5660070004524,
+            "ttfb_ms": 3881.11031400058,
+            "completion_ms": 4247.077161000561,
+            "goodput_mbps": 1.4326106430073065
+          },
+          {
+            "worker": 5,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.017473000298195984,
+            "ttfb_ms": 1459.9838479998652,
+            "completion_ms": 1934.5401629998378,
+            "goodput_mbps": 1.1047961715566474
+          }
+        ]
+      },
+      "bulk": {
+        "configuration": {
+          "mode": "measure",
+          "socks_port": 1080,
+          "tls_name": "origin.test",
+          "ca_file": "generated origin.test certificate",
+          "samples": 2,
+          "concurrency": 1,
+          "timeout": 90.0,
+          "reuse": true,
+          "host": "198.18.0.2",
+          "port": 18081,
+          "bytes": 1048576
+        },
+        "benchmark_cpu_seconds": 0.025872671,
+        "failure_rate": 0.0,
+        "summary": {
+          "fresh": {
+            "setup_ms": {
+              "median": 613.0570240002271,
+              "p95": 613.0570240002271
+            },
+            "ttfb_ms": {
+              "median": 1215.538166999977,
+              "p95": 1215.538166999977
+            },
+            "completion_ms": {
+              "median": 6877.356009000323,
+              "p95": 6877.356009000323
+            },
+            "goodput_mbps": {
+              "median": 1.4816103650972048,
+              "p95": 1.4816103650972048
+            }
+          },
+          "reused": {
+            "setup_ms": {
+              "median": 0.022802999410487246,
+              "p95": 0.022802999410487246
+            },
+            "ttfb_ms": {
+              "median": 632.3529789997338,
+              "p95": 632.3529789997338
+            },
+            "completion_ms": {
+              "median": 8628.319580999232,
+              "p95": 8628.319580999232
+            },
+            "goodput_mbps": {
+              "median": 1.04910493221699,
+              "p95": 1.04910493221699
+            }
+          }
+        },
+        "samples": [
+          {
+            "worker": 0,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 613.0570240002271,
+            "ttfb_ms": 1215.538166999977,
+            "completion_ms": 6877.356009000323,
+            "goodput_mbps": 1.4816103650972048
+          },
+          {
+            "worker": 0,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.022802999410487246,
+            "ttfb_ms": 632.3529789997338,
+            "completion_ms": 8628.319580999232,
+            "goodput_mbps": 1.04910493221699
+          }
+        ]
+      },
+      "cold_process_and_carrier_start_ms": 1879.7383689998242,
+      "client_peak_rss_kib": 28184,
+      "client_cpu_seconds_during_scenarios": 0.09999999999999999
+    },
+    {
+      "mode": "satmux-tls",
+      "carriers": 1,
+      "interactive": {
+        "configuration": {
+          "mode": "measure",
+          "socks_port": 1080,
+          "tls_name": "origin.test",
+          "ca_file": "generated origin.test certificate",
+          "samples": 2,
+          "concurrency": 6,
+          "timeout": 90.0,
+          "reuse": true,
+          "host": "198.18.0.2",
+          "port": 18080,
+          "bytes": 65536
+        },
+        "benchmark_cpu_seconds": 0.019860475000000002,
+        "failure_rate": 0.0,
+        "summary": {
+          "fresh": {
+            "setup_ms": {
+              "median": 916.9628925001234,
+              "p95": 1221.5859140005705
+            },
+            "ttfb_ms": {
+              "median": 3134.897342500153,
+              "p95": 3799.5593750001717
+            },
+            "completion_ms": {
+              "median": 3229.3380040005104,
+              "p95": 3858.850911000445
+            },
+            "goodput_mbps": {
+              "median": 4.970592537904121,
+              "p95": 8.842543731664867
+            }
+          },
+          "reused": {
+            "setup_ms": {
+              "median": 0.018590000308904564,
+              "p95": 0.02734200006671017
+            },
+            "ttfb_ms": {
+              "median": 939.3402689993309,
+              "p95": 1410.42804800054
+            },
+            "completion_ms": {
+              "median": 1083.1563114998062,
+              "p95": 1528.913050000483
+            },
+            "goodput_mbps": {
+              "median": 4.374094907999117,
+              "p95": 4.440472197876248
+            }
+          }
+        },
+        "samples": [
+          {
+            "worker": 0,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 611.4265340002021,
+            "ttfb_ms": 1227.0251469999494,
+            "completion_ms": 2454.1037250000954,
+            "goodput_mbps": 0.427265221151907
+          },
+          {
+            "worker": 0,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.016001000403775834,
+            "ttfb_ms": 1410.42804800054,
+            "completion_ms": 1528.913050000483,
+            "goodput_mbps": 4.424931351229179
+          },
+          {
+            "worker": 1,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 617.266225000094,
+            "ttfb_ms": 2513.043495000602,
+            "completion_ms": 3043.437119000373,
+            "goodput_mbps": 0.9884885041533348
+          },
+          {
+            "worker": 1,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.015659999917261302,
+            "ttfb_ms": 939.6421839992399,
+            "completion_ms": 1063.0905569996685,
+            "goodput_mbps": 4.247022356448391
+          },
+          {
+            "worker": 2,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 620.262864000324,
+            "ttfb_ms": 3043.5687890003464,
+            "completion_ms": 3167.5848030008638,
+            "goodput_mbps": 4.227583060344231
+          },
+          {
+            "worker": 2,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.02734200006671017,
+            "ttfb_ms": 939.0383539994218,
+            "completion_ms": 1108.5584739994374,
+            "goodput_mbps": 3.0927774237061167
+          },
+          {
+            "worker": 3,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 1213.6629209999228,
+            "ttfb_ms": 3226.22589599996,
+            "completion_ms": 3291.091205000157,
+            "goodput_mbps": 8.082717990265126
+          },
+          {
+            "worker": 3,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.019166000129189342,
+            "ttfb_ms": 985.1517399993099,
+            "completion_ms": 1103.2220659999439,
+            "goodput_mbps": 4.440472197876248
+          },
+          {
+            "worker": 4,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 1219.6005690002494,
+            "ttfb_ms": 3675.678345999586,
+            "completion_ms": 3767.4397250002585,
+            "goodput_mbps": 5.713602015464011
+          },
+          {
+            "worker": 4,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.025338000341434963,
+            "ttfb_ms": 631.9325220001701,
+            "completion_ms": 753.2040129999586,
+            "goodput_mbps": 4.323258464769055
+          },
+          {
+            "worker": 5,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 1221.5859140005705,
+            "ttfb_ms": 3799.5593750001717,
+            "completion_ms": 3858.850911000445,
+            "goodput_mbps": 8.842543731664867
+          },
+          {
+            "worker": 5,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.018014000488619786,
+            "ttfb_ms": 661.9164620005904,
+            "completion_ms": 780.1080930003081,
+            "goodput_mbps": 4.435914756106987
+          }
+        ]
+      },
+      "bulk": {
+        "configuration": {
+          "mode": "measure",
+          "socks_port": 1080,
+          "tls_name": "origin.test",
+          "ca_file": "generated origin.test certificate",
+          "samples": 2,
+          "concurrency": 1,
+          "timeout": 90.0,
+          "reuse": true,
+          "host": "198.18.0.2",
+          "port": 18081,
+          "bytes": 1048576
+        },
+        "benchmark_cpu_seconds": 0.012402643000000005,
+        "failure_rate": 0.0,
+        "summary": {
+          "fresh": {
+            "setup_ms": {
+              "median": 611.5664170001764,
+              "p95": 611.5664170001764
+            },
+            "ttfb_ms": {
+              "median": 1246.907263999674,
+              "p95": 1246.907263999674
+            },
+            "completion_ms": {
+              "median": 3573.6014590002014,
+              "p95": 3573.6014590002014
+            },
+            "goodput_mbps": {
+              "median": 3.6053762535811447,
+              "p95": 3.6053762535811447
+            }
+          },
+          "reused": {
+            "setup_ms": {
+              "median": 0.024266000764328055,
+              "p95": 0.024266000764328055
+            },
+            "ttfb_ms": {
+              "median": 602.3263390006832,
+              "p95": 602.3263390006832
+            },
+            "completion_ms": {
+              "median": 3074.7242679999545,
+              "p95": 3074.7242679999545
+            },
+            "goodput_mbps": {
+              "median": 3.3929036671679205,
+              "p95": 3.3929036671679205
+            }
+          }
+        },
+        "samples": [
+          {
+            "worker": 0,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 611.5664170001764,
+            "ttfb_ms": 1246.907263999674,
+            "completion_ms": 3573.6014590002014,
+            "goodput_mbps": 3.6053762535811447
+          },
+          {
+            "worker": 0,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.024266000764328055,
+            "ttfb_ms": 602.3263390006832,
+            "completion_ms": 3074.7242679999545,
+            "goodput_mbps": 3.3929036671679205
+          }
+        ]
+      },
+      "cold_process_and_carrier_start_ms": 4291.3841529998535,
+      "client_peak_rss_kib": 30164,
+      "client_cpu_seconds_during_scenarios": 0.07
+    },
+    {
+      "mode": "reference-plaintext",
+      "carriers": 4,
+      "interactive": {
+        "configuration": {
+          "mode": "measure",
+          "socks_port": 1080,
+          "tls_name": "origin.test",
+          "ca_file": "generated origin.test certificate",
+          "samples": 2,
+          "concurrency": 6,
+          "timeout": 90.0,
+          "reuse": true,
+          "host": "198.18.0.2",
+          "port": 18080,
+          "bytes": 65536
+        },
+        "benchmark_cpu_seconds": 0.024210550000000004,
+        "failure_rate": 0.0,
+        "summary": {
+          "fresh": {
+            "setup_ms": {
+              "median": 623.3843155000613,
+              "p95": 632.0810600000186
+            },
+            "ttfb_ms": {
+              "median": 1594.9357680001413,
+              "p95": 2540.8837850000054
+            },
+            "completion_ms": {
+              "median": 2662.002228500114,
+              "p95": 3229.2786970001544
+            },
+            "goodput_mbps": {
+              "median": 0.5731669160812436,
+              "p95": 0.8776156455348499
+            }
+          },
+          "reused": {
+            "setup_ms": {
+              "median": 0.017242499779968057,
+              "p95": 0.018806000298354775
+            },
+            "ttfb_ms": {
+              "median": 624.0717339996991,
+              "p95": 688.7034480005241
+            },
+            "completion_ms": {
+              "median": 1246.344867499829,
+              "p95": 1313.8093219995426
+            },
+            "goodput_mbps": {
+              "median": 0.8602475110652504,
+              "p95": 4.280774410232519
+            }
+          }
+        },
+        "samples": [
+          {
+            "worker": 0,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 614.317466999637,
+            "ttfb_ms": 1216.5868190004403,
+            "completion_ms": 2455.068277999999,
+            "goodput_mbps": 0.4233313274011532
+          },
+          {
+            "worker": 0,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.017221999769390095,
+            "ttfb_ms": 601.2211389997901,
+            "completion_ms": 723.6961749995316,
+            "goodput_mbps": 4.280774410232519
+          },
+          {
+            "worker": 1,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 618.0027969994626,
+            "ttfb_ms": 1233.8087629996153,
+            "completion_ms": 2540.935652999906,
+            "goodput_mbps": 0.40109954436013745
+          },
+          {
+            "worker": 1,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.018806000298354775,
+            "ttfb_ms": 688.7034480005241,
+            "completion_ms": 1305.2295320003395,
+            "goodput_mbps": 0.8503906219159366
+          },
+          {
+            "worker": 2,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 622.1748269999807,
+            "ttfb_ms": 1913.4856580003543,
+            "completion_ms": 2638.639439000144,
+            "goodput_mbps": 0.7230025047613341
+          },
+          {
+            "worker": 2,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.01726299979054602,
+            "ttfb_ms": 631.3915659993654,
+            "completion_ms": 1273.38025500012,
+            "goodput_mbps": 0.8166623633448216
+          },
+          {
+            "worker": 3,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 624.593804000142,
+            "ttfb_ms": 1276.3858779999282,
+            "completion_ms": 2685.365018000084,
+            "goodput_mbps": 0.3721048701969725
+          },
+          {
+            "worker": 3,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.017162999938591383,
+            "ttfb_ms": 676.4191319998645,
+            "completion_ms": 1313.8093219995426,
+            "goodput_mbps": 0.822554234793392
+          },
+          {
+            "worker": 4,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 628.3692419992803,
+            "ttfb_ms": 2454.8908009992374,
+            "completion_ms": 3052.2912719998203,
+            "goodput_mbps": 0.8776156455348499
+          },
+          {
+            "worker": 4,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.018405000446364284,
+            "ttfb_ms": 601.3464400002704,
+            "completion_ms": 723.8307960005841,
+            "goodput_mbps": 4.280448680308669
+          },
+          {
+            "worker": 5,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 632.0810600000186,
+            "ttfb_ms": 2540.8837850000054,
+            "completion_ms": 3229.2786970001544,
+            "goodput_mbps": 0.7616093478620692
+          },
+          {
+            "worker": 5,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.01599000006535789,
+            "ttfb_ms": 616.7519020000327,
+            "completion_ms": 1219.3094799995379,
+            "goodput_mbps": 0.8701044002145643
+          }
+        ]
+      },
+      "bulk": {
+        "configuration": {
+          "mode": "measure",
+          "socks_port": 1080,
+          "tls_name": "origin.test",
+          "ca_file": "generated origin.test certificate",
+          "samples": 2,
+          "concurrency": 1,
+          "timeout": 90.0,
+          "reuse": true,
+          "host": "198.18.0.2",
+          "port": 18081,
+          "bytes": 1048576
+        },
+        "benchmark_cpu_seconds": 0.023732713000000003,
+        "failure_rate": 0.0,
+        "summary": {
+          "fresh": {
+            "setup_ms": {
+              "median": 610.4621790000238,
+              "p95": 610.4621790000238
+            },
+            "ttfb_ms": {
+              "median": 1212.8026749996934,
+              "p95": 1212.8026749996934
+            },
+            "completion_ms": {
+              "median": 13042.464367999855,
+              "p95": 13042.464367999855
+            },
+            "goodput_mbps": {
+              "median": 0.7091164749845468,
+              "p95": 0.7091164749845468
+            }
+          },
+          "reused": {
+            "setup_ms": {
+              "median": 0.022543000341102015,
+              "p95": 0.022543000341102015
+            },
+            "ttfb_ms": {
+              "median": 601.4024280002559,
+              "p95": 601.4024280002559
+            },
+            "completion_ms": {
+              "median": 9145.075949000784,
+              "p95": 9145.075949000784
+            },
+            "goodput_mbps": {
+              "median": 0.9818502520468071,
+              "p95": 0.9818502520468071
+            }
+          }
+        },
+        "samples": [
+          {
+            "worker": 0,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 610.4621790000238,
+            "ttfb_ms": 1212.8026749996934,
+            "completion_ms": 13042.464367999855,
+            "goodput_mbps": 0.7091164749845468
+          },
+          {
+            "worker": 0,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.022543000341102015,
+            "ttfb_ms": 601.4024280002559,
+            "completion_ms": 9145.075949000784,
+            "goodput_mbps": 0.9818502520468071
+          }
+        ]
+      },
+      "cold_process_and_carrier_start_ms": 1881.411069999558,
+      "client_peak_rss_kib": 28268,
+      "client_cpu_seconds_during_scenarios": 0.1
+    },
+    {
+      "mode": "satmux-tls",
+      "carriers": 4,
+      "interactive": {
+        "configuration": {
+          "mode": "measure",
+          "socks_port": 1080,
+          "tls_name": "origin.test",
+          "ca_file": "generated origin.test certificate",
+          "samples": 2,
+          "concurrency": 6,
+          "timeout": 90.0,
+          "reuse": true,
+          "host": "198.18.0.2",
+          "port": 18080,
+          "bytes": 65536
+        },
+        "benchmark_cpu_seconds": 0.01993899099999999,
+        "failure_rate": 0.0,
+        "summary": {
+          "fresh": {
+            "setup_ms": {
+              "median": 621.7075720001048,
+              "p95": 1237.7735760001087
+            },
+            "ttfb_ms": {
+              "median": 1572.1920279997903,
+              "p95": 2559.2018420002205
+            },
+            "completion_ms": {
+              "median": 2674.7024045002945,
+              "p95": 3250.3749999996217
+            },
+            "goodput_mbps": {
+              "median": 0.5792055505327496,
+              "p95": 0.8676313672941307
+            }
+          },
+          "reused": {
+            "setup_ms": {
+              "median": 0.01681200046732556,
+              "p95": 0.024416000087512657
+            },
+            "ttfb_ms": {
+              "median": 627.5566660006007,
+              "p95": 696.5537890000633
+            },
+            "completion_ms": {
+              "median": 1282.9796514997724,
+              "p95": 1361.450565999803
+            },
+            "goodput_mbps": {
+              "median": 0.8354476972063438,
+              "p95": 0.8788638091689135
+            }
+          }
+        },
+        "samples": [
+          {
+            "worker": 0,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 613.1334219999189,
+            "ttfb_ms": 1853.3597469995584,
+            "completion_ms": 2457.6348109994797,
+            "goodput_mbps": 0.8676313672941307
+          },
+          {
+            "worker": 0,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.015438999980688095,
+            "ttfb_ms": 615.2926129998377,
+            "completion_ms": 1211.8446550002773,
+            "goodput_mbps": 0.8788638091689135
+          },
+          {
+            "worker": 1,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 616.3262749996647,
+            "ttfb_ms": 1243.13075200007,
+            "completion_ms": 2554.2994170000384,
+            "goodput_mbps": 0.39986312516095146
+          },
+          {
+            "worker": 1,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.01491900002292823,
+            "ttfb_ms": 696.5537890000633,
+            "completion_ms": 1318.1525840000177,
+            "goodput_mbps": 0.8434507985171342
+          },
+          {
+            "worker": 2,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 619.8998010004289,
+            "ttfb_ms": 1265.7222570005615,
+            "completion_ms": 2652.4687220007763,
+            "goodput_mbps": 0.3780705509135145
+          },
+          {
+            "worker": 2,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.015700000403739978,
+            "ttfb_ms": 633.1815660005304,
+            "completion_ms": 1266.8046540002251,
+            "goodput_mbps": 0.8274445958955533
+          },
+          {
+            "worker": 3,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 623.5153429997808,
+            "ttfb_ms": 1291.0243090000222,
+            "completion_ms": 2696.9360869998127,
+            "goodput_mbps": 0.37291671369729296
+          },
+          {
+            "worker": 3,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.018093999642587733,
+            "ttfb_ms": 685.7019640001454,
+            "completion_ms": 1361.450565999803,
+            "goodput_mbps": 0.7758625004158951
+          },
+          {
+            "worker": 4,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 1214.0690690002884,
+            "ttfb_ms": 2462.638703999801,
+            "completion_ms": 3067.472276999979,
+            "goodput_mbps": 0.8668301883431421
+          },
+          {
+            "worker": 4,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.024416000087512657,
+            "ttfb_ms": 607.3991419998492,
+            "completion_ms": 1299.1546489993198,
+            "goodput_mbps": 0.757909398183369
+          },
+          {
+            "worker": 5,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 1237.7735760001087,
+            "ttfb_ms": 2559.2018420002205,
+            "completion_ms": 3250.3749999996217,
+            "goodput_mbps": 0.7585479759045478
+          },
+          {
+            "worker": 5,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.017924000530911144,
+            "ttfb_ms": 621.9317660006709,
+            "completion_ms": 1234.6613300005629,
+            "goodput_mbps": 0.8556597083017401
+          }
+        ]
+      },
+      "bulk": {
+        "configuration": {
+          "mode": "measure",
+          "socks_port": 1080,
+          "tls_name": "origin.test",
+          "ca_file": "generated origin.test certificate",
+          "samples": 2,
+          "concurrency": 1,
+          "timeout": 90.0,
+          "reuse": true,
+          "host": "198.18.0.2",
+          "port": 18081,
+          "bytes": 1048576
+        },
+        "benchmark_cpu_seconds": 0.022552269999999992,
+        "failure_rate": 0.0,
+        "summary": {
+          "fresh": {
+            "setup_ms": {
+              "median": 610.8744399998614,
+              "p95": 610.8744399998614
+            },
+            "ttfb_ms": {
+              "median": 1837.1407899994665,
+              "p95": 1837.1407899994665
+            },
+            "completion_ms": {
+              "median": 8674.016017999747,
+              "p95": 8674.016017999747
+            },
+            "goodput_mbps": {
+              "median": 1.226965202706147,
+              "p95": 1.226965202706147
+            }
+          },
+          "reused": {
+            "setup_ms": {
+              "median": 0.022602999706577975,
+              "p95": 0.022602999706577975
+            },
+            "ttfb_ms": {
+              "median": 602.4457339999572,
+              "p95": 602.4457339999572
+            },
+            "completion_ms": {
+              "median": 9090.062053999645,
+              "p95": 9090.062053999645
+            },
+            "goodput_mbps": {
+              "median": 0.9883349675259954,
+              "p95": 0.9883349675259954
+            }
+          }
+        },
+        "samples": [
+          {
+            "worker": 0,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 610.8744399998614,
+            "ttfb_ms": 1837.1407899994665,
+            "completion_ms": 8674.016017999747,
+            "goodput_mbps": 1.226965202706147
+          },
+          {
+            "worker": 0,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.022602999706577975,
+            "ttfb_ms": 602.4457339999572,
+            "completion_ms": 9090.062053999645,
+            "goodput_mbps": 0.9883349675259954
+          }
+        ]
+      },
+      "cold_process_and_carrier_start_ms": 4309.071347999634,
+      "client_peak_rss_kib": 30632,
+      "client_cpu_seconds_during_scenarios": 0.13
+    },
+    {
+      "mode": "reference-plaintext",
+      "carriers": 8,
+      "interactive": {
+        "configuration": {
+          "mode": "measure",
+          "socks_port": 1080,
+          "tls_name": "origin.test",
+          "ca_file": "generated origin.test certificate",
+          "samples": 2,
+          "concurrency": 6,
+          "timeout": 90.0,
+          "reuse": true,
+          "host": "198.18.0.2",
+          "port": 18080,
+          "bytes": 65536
+        },
+        "benchmark_cpu_seconds": 0.023101935999999997,
+        "failure_rate": 0.0,
+        "summary": {
+          "fresh": {
+            "setup_ms": {
+              "median": 620.2726789997541,
+              "p95": 628.9408699994965
+            },
+            "ttfb_ms": {
+              "median": 1270.9805189997496,
+              "p95": 1328.0005099995833
+            },
+            "completion_ms": {
+              "median": 2601.114354999936,
+              "p95": 2735.612974000105
+            },
+            "goodput_mbps": {
+              "median": 0.39421391882796686,
+              "p95": 0.4185095206902911
+            }
+          },
+          "reused": {
+            "setup_ms": {
+              "median": 0.018164500033890363,
+              "p95": 0.021841999114258215
+            },
+            "ttfb_ms": {
+              "median": 727.3358374995951,
+              "p95": 823.0811410003298
+            },
+            "completion_ms": {
+              "median": 1364.0551309999864,
+              "p95": 1458.9441860007355
+            },
+            "goodput_mbps": {
+              "median": 0.8241803128210092,
+              "p95": 4.249452235265557
+            }
+          }
+        },
+        "samples": [
+          {
+            "worker": 0,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 611.5662470001553,
+            "ttfb_ms": 1213.9833669998552,
+            "completion_ms": 2466.7338400004155,
+            "goodput_mbps": 0.4185095206902911
+          },
+          {
+            "worker": 0,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.015048000022943597,
+            "ttfb_ms": 601.6349399997125,
+            "completion_ms": 725.0127239994981,
+            "goodput_mbps": 4.249452235265557
+          },
+          {
+            "worker": 1,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 614.4833280004605,
+            "ttfb_ms": 1236.7832970003292,
+            "completion_ms": 2520.607264999853,
+            "goodput_mbps": 0.40837997503423645
+          },
+          {
+            "worker": 1,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.017873999240691774,
+            "ttfb_ms": 671.1289389995727,
+            "completion_ms": 1306.7514459999074,
+            "goodput_mbps": 0.8248417798706488
+          },
+          {
+            "worker": 2,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 618.5796649997428,
+            "ttfb_ms": 1259.497031999672,
+            "completion_ms": 2574.342513999909,
+            "goodput_mbps": 0.39874495305898267
+          },
+          {
+            "worker": 2,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.021841999114258215,
+            "ttfb_ms": 708.1271799997921,
+            "completion_ms": 1345.163298999978,
+            "goodput_mbps": 0.8230114186034828
+          },
+          {
+            "worker": 3,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 621.9656929997655,
+            "ttfb_ms": 1282.4640059998274,
+            "completion_ms": 2627.886195999963,
+            "goodput_mbps": 0.389682884596951
+          },
+          {
+            "worker": 3,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.01639099991734838,
+            "ttfb_ms": 746.544494999398,
+            "completion_ms": 1382.9469629999949,
+            "goodput_mbps": 0.8238308717550547
+          },
+          {
+            "worker": 4,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 625.4285409995646,
+            "ttfb_ms": 1305.262973999561,
+            "completion_ms": 2681.636545999936,
+            "goodput_mbps": 0.38091983939942803
+          },
+          {
+            "worker": 4,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.021752000066044275,
+            "ttfb_ms": 784.5104699999865,
+            "completion_ms": 1421.1267709997628,
+            "goodput_mbps": 0.8235541552684562
+          },
+          {
+            "worker": 5,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 628.9408699994965,
+            "ttfb_ms": 1328.0005099995833,
+            "completion_ms": 2735.612974000105,
+            "goodput_mbps": 0.37246615343966266
+          },
+          {
+            "worker": 5,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.018455000827088952,
+            "ttfb_ms": 823.0811410003298,
+            "completion_ms": 1458.9441860007355,
+            "goodput_mbps": 0.8245297538869639
+          }
+        ]
+      },
+      "bulk": {
+        "configuration": {
+          "mode": "measure",
+          "socks_port": 1080,
+          "tls_name": "origin.test",
+          "ca_file": "generated origin.test certificate",
+          "samples": 2,
+          "concurrency": 1,
+          "timeout": 90.0,
+          "reuse": true,
+          "host": "198.18.0.2",
+          "port": 18081,
+          "bytes": 1048576
+        },
+        "benchmark_cpu_seconds": 0.025785305,
+        "failure_rate": 0.0,
+        "summary": {
+          "fresh": {
+            "setup_ms": {
+              "median": 610.6979999995019,
+              "p95": 610.6979999995019
+            },
+            "ttfb_ms": {
+              "median": 1213.4170339995762,
+              "p95": 1213.4170339995762
+            },
+            "completion_ms": {
+              "median": 5888.951185999758,
+              "p95": 5888.951185999758
+            },
+            "goodput_mbps": {
+              "median": 1.7941496580473857,
+              "p95": 1.7941496580473857
+            }
+          },
+          "reused": {
+            "setup_ms": {
+              "median": 0.02074999974865932,
+              "p95": 0.02074999974865932
+            },
+            "ttfb_ms": {
+              "median": 601.3953129995571,
+              "p95": 601.3953129995571
+            },
+            "completion_ms": {
+              "median": 2557.005635999303,
+              "p95": 2557.005635999303
+            },
+            "goodput_mbps": {
+              "median": 4.2895089585805435,
+              "p95": 4.2895089585805435
+            }
+          }
+        },
+        "samples": [
+          {
+            "worker": 0,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 610.6979999995019,
+            "ttfb_ms": 1213.4170339995762,
+            "completion_ms": 5888.951185999758,
+            "goodput_mbps": 1.7941496580473857
+          },
+          {
+            "worker": 0,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.02074999974865932,
+            "ttfb_ms": 601.3953129995571,
+            "completion_ms": 2557.005635999303,
+            "goodput_mbps": 4.2895089585805435
+          }
+        ]
+      },
+      "cold_process_and_carrier_start_ms": 3323.547231999328,
+      "client_peak_rss_kib": 28304,
+      "client_cpu_seconds_during_scenarios": 0.1
+    },
+    {
+      "mode": "satmux-tls",
+      "carriers": 8,
+      "interactive": {
+        "configuration": {
+          "mode": "measure",
+          "socks_port": 1080,
+          "tls_name": "origin.test",
+          "ca_file": "generated origin.test certificate",
+          "samples": 2,
+          "concurrency": 6,
+          "timeout": 90.0,
+          "reuse": true,
+          "host": "198.18.0.2",
+          "port": 18080,
+          "bytes": 65536
+        },
+        "benchmark_cpu_seconds": 0.019415331,
+        "failure_rate": 0.0,
+        "summary": {
+          "fresh": {
+            "setup_ms": {
+              "median": 621.1218099997495,
+              "p95": 630.135440000231
+            },
+            "ttfb_ms": {
+              "median": 1336.098333999871,
+              "p95": 1967.2315409998191
+            },
+            "completion_ms": {
+              "median": 2606.6556525001943,
+              "p95": 2740.932495999914
+            },
+            "goodput_mbps": {
+              "median": 0.4013183606211336,
+              "p95": 0.8560845779313571
+            }
+          },
+          "reused": {
+            "setup_ms": {
+              "median": 0.016611500086582964,
+              "p95": 0.018615000044519547
+            },
+            "ttfb_ms": {
+              "median": 734.4138114999623,
+              "p95": 842.9112969997732
+            },
+            "completion_ms": {
+              "median": 1365.5818584998087,
+              "p95": 1474.1170620000048
+            },
+            "goodput_mbps": {
+              "median": 0.8306999410995266,
+              "p95": 0.861514299200087
+            }
+          }
+        },
+        "samples": [
+          {
+            "worker": 0,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 612.6517209995654,
+            "ttfb_ms": 1859.8476589995698,
+            "completion_ms": 2472.273129000314,
+            "goodput_mbps": 0.8560845779313571
+          },
+          {
+            "worker": 0,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.015810000149940606,
+            "ttfb_ms": 601.629067000431,
+            "completion_ms": 1210.1947060000384,
+            "goodput_mbps": 0.861514299200087
+          },
+          {
+            "worker": 1,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 615.6006470000648,
+            "ttfb_ms": 1247.2938410001007,
+            "completion_ms": 2525.913618999766,
+            "goodput_mbps": 0.410042147807397
+          },
+          {
+            "worker": 1,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.01519899979030015,
+            "ttfb_ms": 670.04131900012,
+            "completion_ms": 1300.672692000262,
+            "goodput_mbps": 0.8313699927515055
+          },
+          {
+            "worker": 2,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 619.3058419994486,
+            "ttfb_ms": 1967.2315409998191,
+            "completion_ms": 2579.7629190001317,
+            "goodput_mbps": 0.8559365590569509
+          },
+          {
+            "worker": 2,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.017251999452128075,
+            "ttfb_ms": 712.8310150001198,
+            "completion_ms": 1343.9053579995743,
+            "goodput_mbps": 0.8307864292312913
+          },
+          {
+            "worker": 3,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 622.9377780000505,
+            "ttfb_ms": 1298.1045579999773,
+            "completion_ms": 2633.548386000257,
+            "goodput_mbps": 0.3925945734348702
+          },
+          {
+            "worker": 3,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.016932000107772183,
+            "ttfb_ms": 755.9966079998048,
+            "completion_ms": 1387.2583590000431,
+            "goodput_mbps": 0.8305397866562678
+          },
+          {
+            "worker": 4,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 626.5518029995292,
+            "ttfb_ms": 1323.3464770000865,
+            "completion_ms": 2687.1743709998555,
+            "goodput_mbps": 0.38442387218111024
+          },
+          {
+            "worker": 4,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.018615000044519547,
+            "ttfb_ms": 799.5204270000613,
+            "completion_ms": 1430.8291570005167,
+            "goodput_mbps": 0.8304779818261373
+          },
+          {
+            "worker": 5,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 630.135440000231,
+            "ttfb_ms": 1348.8501909996558,
+            "completion_ms": 2740.932495999914,
+            "goodput_mbps": 0.3766214096083225
+          },
+          {
+            "worker": 5,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.016291000065393746,
+            "ttfb_ms": 842.9112969997732,
+            "completion_ms": 1474.1170620000048,
+            "goodput_mbps": 0.8306134529677618
+          }
+        ]
+      },
+      "bulk": {
+        "configuration": {
+          "mode": "measure",
+          "socks_port": 1080,
+          "tls_name": "origin.test",
+          "ca_file": "generated origin.test certificate",
+          "samples": 2,
+          "concurrency": 1,
+          "timeout": 90.0,
+          "reuse": true,
+          "host": "198.18.0.2",
+          "port": 18081,
+          "bytes": 1048576
+        },
+        "benchmark_cpu_seconds": 0.017148745,
+        "failure_rate": 0.0,
+        "summary": {
+          "fresh": {
+            "setup_ms": {
+              "median": 612.3123940005826,
+              "p95": 612.3123940005826
+            },
+            "ttfb_ms": {
+              "median": 1860.0469330003762,
+              "p95": 1860.0469330003762
+            },
+            "completion_ms": {
+              "median": 5461.289070000021,
+              "p95": 5461.289070000021
+            },
+            "goodput_mbps": {
+              "median": 2.3293651692604387,
+              "p95": 2.3293651692604387
+            }
+          },
+          "reused": {
+            "setup_ms": {
+              "median": 0.021320000087143853,
+              "p95": 0.021320000087143853
+            },
+            "ttfb_ms": {
+              "median": 601.6733410006054,
+              "p95": 601.6733410006054
+            },
+            "completion_ms": {
+              "median": 2841.9768290004868,
+              "p95": 2841.9768290004868
+            },
+            "goodput_mbps": {
+              "median": 3.744406972061298,
+              "p95": 3.744406972061298
+            }
+          }
+        },
+        "samples": [
+          {
+            "worker": 0,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 612.3123940005826,
+            "ttfb_ms": 1860.0469330003762,
+            "completion_ms": 5461.289070000021,
+            "goodput_mbps": 2.3293651692604387
+          },
+          {
+            "worker": 0,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.021320000087143853,
+            "ttfb_ms": 601.6733410006054,
+            "completion_ms": 2841.9768290004868,
+            "goodput_mbps": 3.744406972061298
+          }
+        ]
+      },
+      "cold_process_and_carrier_start_ms": 4311.166361000687,
+      "client_peak_rss_kib": 32468,
+      "client_cpu_seconds_during_scenarios": 0.09000000000000001
+    },
+    {
+      "mode": "reference-plaintext",
+      "carriers": 12,
+      "interactive": {
+        "configuration": {
+          "mode": "measure",
+          "socks_port": 1080,
+          "tls_name": "origin.test",
+          "ca_file": "generated origin.test certificate",
+          "samples": 2,
+          "concurrency": 6,
+          "timeout": 90.0,
+          "reuse": true,
+          "host": "198.18.0.2",
+          "port": 18080,
+          "bytes": 65536
+        },
+        "benchmark_cpu_seconds": 0.026108615,
+        "failure_rate": 0.0,
+        "summary": {
+          "fresh": {
+            "setup_ms": {
+              "median": 624.0654399998675,
+              "p95": 632.0285320007315
+            },
+            "ttfb_ms": {
+              "median": 1273.7579539998478,
+              "p95": 1330.863634000707
+            },
+            "completion_ms": {
+              "median": 2603.882378999515,
+              "p95": 5402.206609000132
+            },
+            "goodput_mbps": {
+              "median": 0.3942176343822228,
+              "p95": 0.41845257675678416
+            }
+          },
+          "reused": {
+            "setup_ms": {
+              "median": 0.016816500647109933,
+              "p95": 0.02994700025737984
+            },
+            "ttfb_ms": {
+              "median": 689.5721270002468,
+              "p95": 785.3211729998293
+            },
+            "completion_ms": {
+              "median": 1364.368579499569,
+              "p95": 2467.877275000319
+            },
+            "goodput_mbps": {
+              "median": 0.8235587906411772,
+              "p95": 4.290368859728283
+            }
+          }
+        },
+        "samples": [
+          {
+            "worker": 0,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 614.7073530000853,
+            "ttfb_ms": 1217.0775960003084,
+            "completion_ms": 2469.99854600017,
+            "goodput_mbps": 0.41845257675678416
+          },
+          {
+            "worker": 0,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.02994700025737984,
+            "ttfb_ms": 601.9093430004432,
+            "completion_ms": 724.1104909999194,
+            "goodput_mbps": 4.290368859728283
+          },
+          {
+            "worker": 1,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 617.7336579994517,
+            "ttfb_ms": 1239.6636379999109,
+            "completion_ms": 2523.492274999626,
+            "goodput_mbps": 0.4083784898467851
+          },
+          {
+            "worker": 1,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.016651000805723015,
+            "ttfb_ms": 670.4059620005864,
+            "completion_ms": 1307.0291730000463,
+            "goodput_mbps": 0.8235452162934801
+          },
+          {
+            "worker": 2,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 622.8219889999309,
+            "ttfb_ms": 1262.3282810000092,
+            "completion_ms": 2577.029104999383,
+            "goodput_mbps": 0.39878882741177146
+          },
+          {
+            "worker": 2,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.01519899979030015,
+            "ttfb_ms": 708.7382919999072,
+            "completion_ms": 1345.3405169993857,
+            "goodput_mbps": 0.8235723649888743
+          },
+          {
+            "worker": 3,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 625.3088909998041,
+            "ttfb_ms": 1285.1876269996865,
+            "completion_ms": 2630.735652999647,
+            "goodput_mbps": 0.3896464413526741
+          },
+          {
+            "worker": 3,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.015720000192231964,
+            "ttfb_ms": 746.7584180003541,
+            "completion_ms": 1383.3966419997523,
+            "goodput_mbps": 0.8235257957123474
+          },
+          {
+            "worker": 4,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 628.2766280000942,
+            "ttfb_ms": 1308.0134840001847,
+            "completion_ms": 2684.542008999415,
+            "goodput_mbps": 0.3808769600326976
+          },
+          {
+            "worker": 4,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.025549000383762177,
+            "ttfb_ms": 785.3211729998293,
+            "completion_ms": 1421.8731629998729,
+            "goodput_mbps": 0.8236373591416533
+          },
+          {
+            "worker": 5,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 632.0285320007315,
+            "ttfb_ms": 1330.863634000707,
+            "completion_ms": 5402.206609000132,
+            "goodput_mbps": 0.128775198557197
+          },
+          {
+            "worker": 5,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.01698200048849685,
+            "ttfb_ms": 601.5746900002341,
+            "completion_ms": 2467.877275000319,
+            "goodput_mbps": 0.28092336377489197
+          }
+        ]
+      },
+      "bulk": {
+        "configuration": {
+          "mode": "measure",
+          "socks_port": 1080,
+          "tls_name": "origin.test",
+          "ca_file": "generated origin.test certificate",
+          "samples": 2,
+          "concurrency": 1,
+          "timeout": 90.0,
+          "reuse": true,
+          "host": "198.18.0.2",
+          "port": 18081,
+          "bytes": 1048576
+        },
+        "benchmark_cpu_seconds": 0.02789999900000001,
+        "failure_rate": 0.0,
+        "summary": {
+          "fresh": {
+            "setup_ms": {
+              "median": 613.318278999941,
+              "p95": 613.318278999941
+            },
+            "ttfb_ms": {
+              "median": 1216.0802150001473,
+              "p95": 1216.0802150001473
+            },
+            "completion_ms": {
+              "median": 6948.6772939999355,
+              "p95": 6948.6772939999355
+            },
+            "goodput_mbps": {
+              "median": 1.4633172163328854,
+              "p95": 1.4633172163328854
+            }
+          },
+          "reused": {
+            "setup_ms": {
+              "median": 0.0267509994955617,
+              "p95": 0.0267509994955617
+            },
+            "ttfb_ms": {
+              "median": 601.6262109997115,
+              "p95": 601.6262109997115
+            },
+            "completion_ms": {
+              "median": 7505.430706999505,
+              "p95": 7505.430706999505
+            },
+            "goodput_mbps": {
+              "median": 1.2150703289556553,
+              "p95": 1.2150703289556553
+            }
+          }
+        },
+        "samples": [
+          {
+            "worker": 0,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 613.318278999941,
+            "ttfb_ms": 1216.0802150001473,
+            "completion_ms": 6948.6772939999355,
+            "goodput_mbps": 1.4633172163328854
+          },
+          {
+            "worker": 0,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.0267509994955617,
+            "ttfb_ms": 601.6262109997115,
+            "completion_ms": 7505.430706999505,
+            "goodput_mbps": 1.2150703289556553
+          }
+        ]
+      },
+      "cold_process_and_carrier_start_ms": 1878.2083430005514,
+      "client_peak_rss_kib": 28392,
+      "client_cpu_seconds_during_scenarios": 0.12
+    },
+    {
+      "mode": "satmux-tls",
+      "carriers": 12,
+      "interactive": {
+        "configuration": {
+          "mode": "measure",
+          "socks_port": 1080,
+          "tls_name": "origin.test",
+          "ca_file": "generated origin.test certificate",
+          "samples": 2,
+          "concurrency": 6,
+          "timeout": 90.0,
+          "reuse": true,
+          "host": "198.18.0.2",
+          "port": 18080,
+          "bytes": 65536
+        },
+        "benchmark_cpu_seconds": 0.030348622000000006,
+        "failure_rate": 0.0,
+        "summary": {
+          "fresh": {
+            "setup_ms": {
+              "median": 624.7364485002436,
+              "p95": 633.8318130001426
+            },
+            "ttfb_ms": {
+              "median": 1318.3164539996142,
+              "p95": 2106.998052000563
+            },
+            "completion_ms": {
+              "median": 2612.200878999829,
+              "p95": 3496.679361999668
+            },
+            "goodput_mbps": {
+              "median": 0.4063003412189161,
+              "p95": 0.85751518674362
+            }
+          },
+          "reused": {
+            "setup_ms": {
+              "median": 0.022182000066095497,
+              "p95": 0.038533000406459905
+            },
+            "ttfb_ms": {
+              "median": 690.4634040001838,
+              "p95": 754.7524609999527
+            },
+            "completion_ms": {
+              "median": 1415.181789000144,
+              "p95": 2437.5917300003493
+            },
+            "goodput_mbps": {
+              "median": 0.7929798349473609,
+              "p95": 0.862904111251707
+            }
+          }
+        },
+        "samples": [
+          {
+            "worker": 0,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 618.5628240000369,
+            "ttfb_ms": 1865.7071970001198,
+            "completion_ms": 2477.110946000721,
+            "goodput_mbps": 0.85751518674362
+          },
+          {
+            "worker": 0,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.038533000406459905,
+            "ttfb_ms": 602.1019829995566,
+            "completion_ms": 1209.6874529997876,
+            "goodput_mbps": 0.862904111251707
+          },
+          {
+            "worker": 1,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 619.6960620000027,
+            "ttfb_ms": 1255.5298110000876,
+            "completion_ms": 2531.723248999697,
+            "goodput_mbps": 0.4108217331236274
+          },
+          {
+            "worker": 1,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.017303000277024694,
+            "ttfb_ms": 669.000275000144,
+            "completion_ms": 1896.5327730002173,
+            "goodput_mbps": 0.42710722596280193
+          },
+          {
+            "worker": 2,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 623.0678749998333,
+            "ttfb_ms": 1280.168823999702,
+            "completion_ms": 2585.085372999856,
+            "goodput_mbps": 0.4017789493142048
+          },
+          {
+            "worker": 2,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.02244300048914738,
+            "ttfb_ms": 711.9265330002236,
+            "completion_ms": 1343.5696570004438,
+            "goodput_mbps": 0.8300383239821624
+          },
+          {
+            "worker": 3,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 626.4050220006538,
+            "ttfb_ms": 1305.7492269999784,
+            "completion_ms": 2639.316384999802,
+            "goodput_mbps": 0.39314705439084413
+          },
+          {
+            "worker": 3,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.03331300013087457,
+            "ttfb_ms": 754.7524609999527,
+            "completion_ms": 1386.4056880001954,
+            "goodput_mbps": 0.8300250479046449
+          },
+          {
+            "worker": 4,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 631.6196479992868,
+            "ttfb_ms": 1330.88368099925,
+            "completion_ms": 3496.679361999668,
+            "goodput_mbps": 0.24207639003039402
+          },
+          {
+            "worker": 4,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.01865499962150352,
+            "ttfb_ms": 603.1024430003527,
+            "completion_ms": 2437.5917300003493,
+            "goodput_mbps": 0.285795073165778
+          },
+          {
+            "worker": 5,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 633.8318130001426,
+            "ttfb_ms": 2106.998052000563,
+            "completion_ms": 2746.3043460002154,
+            "goodput_mbps": 0.8200889071808277
+          },
+          {
+            "worker": 5,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.021920999643043615,
+            "ttfb_ms": 750.3952659999413,
+            "completion_ms": 1443.9578900000924,
+            "goodput_mbps": 0.7559346219900769
+          }
+        ]
+      },
+      "bulk": {
+        "configuration": {
+          "mode": "measure",
+          "socks_port": 1080,
+          "tls_name": "origin.test",
+          "ca_file": "generated origin.test certificate",
+          "samples": 2,
+          "concurrency": 1,
+          "timeout": 90.0,
+          "reuse": true,
+          "host": "198.18.0.2",
+          "port": 18081,
+          "bytes": 1048576
+        },
+        "benchmark_cpu_seconds": 0.01869825499999999,
+        "failure_rate": 0.0,
+        "summary": {
+          "fresh": {
+            "setup_ms": {
+              "median": 610.9810549996837,
+              "p95": 610.9810549996837
+            },
+            "ttfb_ms": {
+              "median": 1827.6828409998416,
+              "p95": 1827.6828409998416
+            },
+            "completion_ms": {
+              "median": 4668.178272999285,
+              "p95": 4668.178272999285
+            },
+            "goodput_mbps": {
+              "median": 2.9532200282734498,
+              "p95": 2.9532200282734498
+            }
+          },
+          "reused": {
+            "setup_ms": {
+              "median": 0.02207200031989487,
+              "p95": 0.02207200031989487
+            },
+            "ttfb_ms": {
+              "median": 602.3428380003679,
+              "p95": 602.3428380003679
+            },
+            "completion_ms": {
+              "median": 2561.866731999544,
+              "p95": 2561.866731999544
+            },
+            "goodput_mbps": {
+              "median": 4.280941929664231,
+              "p95": 4.280941929664231
+            }
+          }
+        },
+        "samples": [
+          {
+            "worker": 0,
+            "sample": 0,
+            "fresh_origin_connection": true,
+            "setup_ms": 610.9810549996837,
+            "ttfb_ms": 1827.6828409998416,
+            "completion_ms": 4668.178272999285,
+            "goodput_mbps": 2.9532200282734498
+          },
+          {
+            "worker": 0,
+            "sample": 1,
+            "fresh_origin_connection": false,
+            "setup_ms": 0.02207200031989487,
+            "ttfb_ms": 602.3428380003679,
+            "completion_ms": 2561.866731999544,
+            "goodput_mbps": 4.280941929664231
+          }
+        ]
+      },
+      "cold_process_and_carrier_start_ms": 4374.325658999624,
+      "client_peak_rss_kib": 34064,
+      "client_cpu_seconds_during_scenarios": 0.13
+    }
+  ]
+}
