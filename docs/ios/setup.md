@@ -1,4 +1,40 @@
-# Relay and iOS development setup
+# Satmux handoff and macOS build guide
+
+The Linux client and relay are ready to run. The iPhone and iPad client is a
+TCP-only development prototype. Its first iOS SDK build, signing, and device
+tests are the next milestone.
+
+## What was completed
+
+- Created a local Git repository and committed the implementation to `main`.
+  The verified Linux implementation ends at `4e5c5f8`.
+- Added the Linux SOCKS5 and HTTP CONNECT client, the TLS 1.3 relay launcher,
+  and loopback development mode. Origin HTTPS stays between the requesting
+  application and the origin.
+- Implemented SatmuxCore in Swift, including wire framing, PSK authentication,
+  compression, bounded stream handling, and carrier recovery. The reference
+  relay is pinned to `2922ebb835d0eb939ddbdfa3b5e7e0f247a0dc0c`.
+- Added the SwiftUI app, Packet Tunnel extension, shared Keychain credential
+  handling, and IPv4/IPv6 TCP packet adapter based on lwIP 2.2.1.
+- Verified the Linux desktop client and TLS relay, Swift interoperability
+  against the unmodified Python relay, and checksummed IPv4/IPv6 packet flows.
+  All 378 Linux HTTPS benchmark requests returned matching hashes. The iOS
+  sources passed Linux syntax checks. [Commands and test evidence](validation.md)
+
+## Get the project onto the Mac
+
+Clone your Satmux repository on the Mac if you have access to its remote, or
+copy the local Git checkout from the Linux PC. From the root of the checkout
+on the Mac, confirm the expected revision is present.
+
+```sh
+git log -1 --oneline
+git merge-base --is-ancestor 4e5c5f8 HEAD
+```
+
+The second command exits successfully if the checkout includes the verified
+Linux implementation. The Mac builds the app and extension. The Linux PC
+can continue to run the relay, including for the first phone test.
 
 ## Run a TLS relay
 
@@ -71,19 +107,32 @@ choice for testing the phone against the relay over Wi-Fi.
 
 ## Compile and sign on a Mac
 
-1. Open `ios/Satmux.xcodeproj` in Xcode 16 or newer with the iOS SDK installed.
-2. Set `SATMUX_BUNDLE_ID` to a unique app bundle ID and select your development
-   team for both `Satmux` and `SatmuxTunnel`. The extension identifier is the
-   app identifier plus `.tunnel`. Both targets need matching profiles with
-   Packet Tunnel capability and the shared Keychain access group.
-3. Select the `Satmux` scheme and a physical iPhone or iPad on iOS/iPadOS 17 or
-   later. Build and run, then approve the VPN configuration prompt.
-4. Enter the relay endpoint, port, certificate hostname if different, and
-   the same hex key as the server. An explicit Bootstrap IP in Advanced gives
-   a deterministic test. Connect on Wi-Fi after logging into any captive
-   portal. Start device validation with one carrier.
+1. Install full Xcode 16 or newer and the iOS platform support for your test
+   device. Open Xcode once to finish its setup. In Terminal, run
+   `xcodebuild -version` and `xcodebuild -showsdks` to confirm that the selected
+   developer tools include the iOS SDK.
+2. From the repository root, run the unsigned SDK build below. This is the
+   first check that compiles both targets against Apple's SDK. Resolve any
+   compiler or linker errors before setting up signing.
+3. Open `ios/Satmux.xcodeproj`. In the project-level **Build Settings**, set
+   `SATMUX_BUNDLE_ID` to a unique reverse-DNS name you control. Set it for
+   Debug and Release. The extension bundle ID uses the same base with
+   `.tunnel` appended.
+4. In **Xcode > Settings > Apple Accounts**, add your developer account. In
+   **Signing & Capabilities**, enable automatic signing and choose the same
+   team on both `Satmux` and `SatmuxTunnel`. Use a team that can provision
+   the Packet Tunnel Network Extension entitlement. The development profiles
+   must permit the checked-in entitlements for each target and the shared
+   Keychain access group. [Apple device signing guide](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices#Set-up-code-signing-for-physical-devices)
+5. Connect and unlock a physical iPhone or iPad on iOS/iPadOS 17 or later.
+   Trust the Mac if prompted. If Xcode requests Developer Mode, enable it in
+   **Settings > Privacy & Security > Developer Mode**, restart the device,
+   and confirm after it restarts. Select the `Satmux` scheme and the physical
+   device, then choose **Product > Run**. [Apple Developer Mode guide](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device)
 
-List schemes and build from the Mac command line.
+Run the unsigned build first. The second build command is an optional
+command-line signing check. Replace `TEAM_ID` and `org.example.satmux` with
+your values. Use **Product > Run** to install and launch on the device.
 
 ```sh
 xcodebuild -list -project ios/Satmux.xcodeproj
@@ -102,7 +151,34 @@ The VPN configuration stores the persistent reference to the Keychain item.
 After reboot, unlock the device before expecting to reconnect. Use Reset in
 the app to remove its VPN profile and stored credential.
 
-The physical-device test begins with one carrier and one controlled HTTPS
-origin. Confirm Safari receives the response through the relay. Then repeat
-with the app backgrounded, collect relay and origin captures, and run the
-remaining gates in the [validation record](validation.md).
+## Run the first device test
+
+1. Start the TLS relay on the Linux PC using the instructions above. Put the
+   device on Wi-Fi that can reach the PC's LAN address on TCP 8444. Complete
+   any captive portal sign-in before connecting.
+2. In Satmux, enter the relay endpoint, port `8444`, and the same hex PSK as
+   the relay. For the LAN certificate recipe above, use the PC's LAN IP as the
+   endpoint and `relay.satmux.test` as the **Certificate name** under
+   **Advanced**. If using a DNS name as the endpoint, you can enter a known
+   numeric **Bootstrap IP** under **Advanced**. Start with one carrier and
+   leave the debug plaintext option off.
+3. Tap **Connect**, approve the VPN configuration prompt, and confirm Satmux
+   reports one ready carrier. Load a controlled HTTPS endpoint in Safari and
+   verify the matching connection at the relay and request at the origin.
+   A VPN status icon alone does not prove forwarding.
+4. Repeat with Satmux in the background and from a separate TCP test app.
+   Record the device model, OS and Xcode versions, relay revision, connection
+   settings, and observed results in the [validation record](validation.md).
+
+## What remains
+
+| Order | Work to finish |
+| --- | --- |
+| 1 | Complete the unsigned SDK build, sign both targets, and install a development build on a physical device. |
+| 2 | Prove one tunneled HTTPS flow and repeat it with the app backgrounded. Verify that the device rejects bad PSKs and untrusted relay certificates. |
+| 3 | Verify encrypted DNS through the relay, absence of a relay routing loop, IPv4 and IPv6 routing including NAT64, and behavior for UDP, QUIC, Wi-Fi changes, and reconnect timeout. |
+| 4 | Validate slow readers and concurrent flows, measure peak memory and energy, and rerun the benchmark on the device before selecting mobile defaults. |
+| 5 | Resolve the fit of the split-TCP design with Apple's Packet Tunnel guidance and verify distribution requirements before preparing a beta. |
+
+See the [validation record](validation.md) for the full device test matrix
+and the [architecture notes](architecture.md) for the Apple platform gate.
