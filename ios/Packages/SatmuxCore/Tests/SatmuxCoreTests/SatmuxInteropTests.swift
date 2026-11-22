@@ -12,38 +12,23 @@ final class SatmuxInteropTests: XCTestCase {
     private let key = Data(0..<32)
 
     func testNativeCoreAgainstPinnedRelay() async throws {
-        let (relayPort, echoPort) = try ports()
+        let (relayPort, echoPort, refusedPort) = try ports()
         let pool = makePool(port: relayPort, key: key)
         try await pool.start()
+        let progress = TransferProgress()
         do {
             try await withThrowingTaskGroup(of: Void.self) { group in
-                for index in 0..<8 {
-                    group.addTask {
-                        let stream = try await pool.open(host: "127.0.0.1", port: echoPort)
-                        let bytes = Self.payload(for: index)
-                        async let echoed = Self.collect(stream, limit: bytes.count)
-                        try await stream.send(bytes)
-                        try await stream.finish()
-                        let actual = try await echoed
-                        XCTAssertEqual(actual, bytes)
-                    }
+                group.addTask {
+                    try await Self.exercise(pool: pool, echoPort: echoPort, refusedPort: refusedPort, progress: progress)
                 }
-                try await group.waitForAll()
+                group.addTask {
+                    try await Task.sleep(for: .seconds(15))
+                    XCTFail("Relay transfer stalled: \(progress.summary())")
+                    throw SatmuxError.connectionTimedOut
+                }
+                defer { group.cancelAll() }
+                _ = try await group.next()
             }
-
-            let reset = try await pool.open(host: "127.0.0.1", port: 0x0001)
-            do {
-                _ = try await reset.receive()
-                XCTFail("Expected the unavailable destination to reset")
-            } catch let failure as SatmuxError {
-                XCTAssertEqual(failure, .streamReset)
-            }
-
-            let snapshot = await pool.snapshot()
-            XCTAssertGreaterThan(snapshot.readyCarriers, 0)
-            XCTAssertGreaterThanOrEqual(snapshot.uploadedBytes, 8 * 150_000)
-            XCTAssertGreaterThanOrEqual(snapshot.downloadedBytes, 8 * 150_000)
-            XCTAssertNotNil(snapshot.roundTripMilliseconds)
         } catch {
             await pool.stop()
             throw error
@@ -53,8 +38,60 @@ final class SatmuxInteropTests: XCTestCase {
         XCTAssertEqual(closed.readyCarriers, 0)
     }
 
+    private static func exercise(
+        pool: CarrierPool, echoPort: UInt16, refusedPort: UInt16, progress: TransferProgress
+    ) async throws {
+        try await withThrowingTaskGroup(of: Void.self) { group in
+            for index in 0..<8 {
+                group.addTask {
+                    progress.mark(index, "opening")
+                    let stream = try await pool.open(host: "127.0.0.1", port: echoPort)
+                    let bytes = Self.payload(for: index)
+                    var actual = Data()
+                    // Keep a 32 KiB window per flow while all eight flows exchange data.
+                    // The separate slow-consumer test deliberately exceeds the receive budget.
+                    for offset in stride(from: 0, to: bytes.count, by: 32_768) {
+                        let end = min(offset + 32_768, bytes.count)
+                        progress.mark(index, "send at \(offset)")
+                        try await stream.send(Data(bytes[offset..<end]))
+                        while actual.count < end {
+                            progress.mark(index, "receive at \(actual.count)")
+                            guard let chunk = try await stream.receive(),
+                                  chunk.count <= end - actual.count else {
+                                throw SatmuxError.protocolViolation
+                            }
+                            actual.append(chunk)
+                        }
+                    }
+                    try await stream.finish()
+                    progress.mark(index, "await EOF")
+                    let eof = try await stream.receive()
+                    progress.mark(index, "done")
+                    XCTAssertNil(eof)
+                    XCTAssertEqual(actual, bytes)
+                }
+            }
+            try await group.waitForAll()
+        }
+
+        progress.mark(8, "await reset")
+        let reset = try await pool.open(host: "127.0.0.1", port: refusedPort)
+        do {
+            _ = try await reset.receive()
+            XCTFail("Expected the unavailable destination to reset")
+        } catch let failure as SatmuxError {
+            XCTAssertEqual(failure, .streamReset)
+        }
+
+        let snapshot = await pool.snapshot()
+        XCTAssertGreaterThan(snapshot.readyCarriers, 0)
+        XCTAssertGreaterThanOrEqual(snapshot.uploadedBytes, 8 * 150_000)
+        XCTAssertGreaterThanOrEqual(snapshot.downloadedBytes, 8 * 150_000)
+        XCTAssertNotNil(snapshot.roundTripMilliseconds)
+    }
+
     func testPinnedRelayRejectsWrongKey() async throws {
-        let (relayPort, _) = try ports()
+        let (relayPort, _, _) = try ports()
         let pool = makePool(port: relayPort, key: Data(repeating: 0xaa, count: 32))
         do {
             try await pool.start()
@@ -68,13 +105,14 @@ final class SatmuxInteropTests: XCTestCase {
         await pool.stop()
     }
 
-    private func ports() throws -> (UInt16, UInt16) {
+    private func ports() throws -> (UInt16, UInt16, UInt16) {
         let environment = ProcessInfo.processInfo.environment
         guard let relayPort = environment["SATMUX_INTEROP_PORT"].flatMap(UInt16.init),
-              let echoPort = environment["SATMUX_ECHO_PORT"].flatMap(UInt16.init) else {
+              let echoPort = environment["SATMUX_ECHO_PORT"].flatMap(UInt16.init),
+              let refusedPort = environment["SATMUX_REFUSED_PORT"].flatMap(UInt16.init) else {
             throw XCTSkip("Run the Python interop harness to start the pinned relay and echo origin.")
         }
-        return (relayPort, echoPort)
+        return (relayPort, echoPort, refusedPort)
     }
 
     private func makePool(port: UInt16, key: Data) -> CarrierPool {
@@ -93,14 +131,18 @@ final class SatmuxInteropTests: XCTestCase {
             return UInt8(truncatingIfNeeded: seed >> 32)
         })
     }
+}
 
-    private static func collect(_ stream: SatmuxStream, limit: Int) async throws -> Data {
-        var output = Data()
-        while let chunk = try await stream.receive() {
-            guard output.count + chunk.count <= limit else { throw SatmuxError.protocolViolation }
-            output.append(chunk)
-        }
-        return output
+private final class TransferProgress: @unchecked Sendable {
+    private let lock = NSLock()
+    private var state: [Int: String] = [:]
+
+    func mark(_ flow: Int, _ stage: String) {
+        lock.withLock { state[flow] = stage }
+    }
+
+    func summary() -> String {
+        lock.withLock { state.sorted { $0.key < $1.key }.map { "\($0.key)=\($0.value)" }.joined(separator: ", ") }
     }
 }
 
@@ -117,13 +159,15 @@ private final class LoopbackTransport: SatmuxTransport, @unchecked Sendable {
         #endif
         let socket = socket(AF_INET, kind, 0)
         guard socket >= 0 else { throw SatmuxError.unavailable }
+        var enabled: Int32 = 1
+        _ = setsockopt(socket, Int32(IPPROTO_TCP), TCP_NODELAY, &enabled,
+                       socklen_t(MemoryLayout<Int32>.size))
         var address = sockaddr_in()
         address.sin_family = sa_family_t(AF_INET)
         address.sin_port = port.bigEndian
         address.sin_addr = in_addr(s_addr: inet_addr("127.0.0.1"))
         #if canImport(Darwin)
         address.sin_len = UInt8(MemoryLayout<sockaddr_in>.size)
-        var enabled: Int32 = 1
         _ = setsockopt(socket, SOL_SOCKET, SO_NOSIGPIPE, &enabled, socklen_t(MemoryLayout<Int32>.size))
         #endif
         let result = withUnsafePointer(to: &address) { pointer in

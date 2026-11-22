@@ -6,3 +6,7 @@ xcuserdata/
 *.xcuserstate
 *.psk
 *.key
+privkey*.pem
+*-key.pem
+*.csr
+*.srl

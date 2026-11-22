@@ -339,12 +339,13 @@ async def desktop_checks(relay_port, echo_port, origin_port, certs):
             await close(writer)
 
 
-async def swift_checks(relay_port, echo_port, container):
+async def swift_checks(relay_port, echo_port, refused_port, container):
     package_path = ROOT / "ios/Packages/SatmuxCore"
     if container:
         command = [
             "podman", "run", "--rm", "--network", "host", "--security-opt", "label=disable",
             "-v", f"{ROOT}:/satmux:ro", "-e", "SATMUX_INTEROP_PORT", "-e", "SATMUX_ECHO_PORT",
+            "-e", "SATMUX_REFUSED_PORT",
             "docker.io/library/swift:6.2.4", "swift", "test", "--scratch-path", "/tmp/swift-tests",
             "--package-path", "/satmux/ios/Packages/SatmuxCore",
         ]
@@ -353,6 +354,7 @@ async def swift_checks(relay_port, echo_port, container):
     command += ["--filter", "SatmuxInteropTests"]
     runner = await asyncio.create_subprocess_exec(*command, env={
         **os.environ, "SATMUX_INTEROP_PORT": str(relay_port), "SATMUX_ECHO_PORT": str(echo_port),
+        "SATMUX_REFUSED_PORT": str(refused_port),
     })
     try:
         if await runner.wait():
@@ -393,7 +395,7 @@ async def run(with_swift, container):
                 print("PASS pinned relay wire and desktop plaintext interoperability", flush=True)
                 if with_swift:
                     async with asyncio.timeout(240):
-                        await swift_checks(direct_port, echo_port, container)
+                        await swift_checks(direct_port, echo_port, refused_port, container)
                     print("PASS Swift core against the unmodified relay", flush=True)
 
             async with process(

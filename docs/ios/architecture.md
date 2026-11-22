@@ -11,9 +11,9 @@ The packet adapter terminates the device-side TCP connection and maps its byte
 stream to a remote Satmux OPEN. The ground relay dials the original destination
 IP. Incoming stream bytes generate return TCP packets in the extension.
 The embedded lwIP 2.2.1 stack supplies TCP state, retransmission, windows,
-and checksums. [TCP adapter and dependency pin](../../ios/Packages/TCPAdapter/README.md) It takes IP input directly and has no localhost proxy listener. The
-provider uses supported Network Extension settings for encrypted DNS instead
-of parsing DNS packets or reconstructing destination names.
+and checksums. It takes IP input directly and has no localhost proxy listener.
+The provider uses supported Network Extension settings for encrypted DNS.
+[TCP adapter and dependency pin](../../ios/Packages/TCPAdapter/README.md)
 
 Apple's TN3120 supports a remote VPN on an insecure network and describes
 packets as normally crossing the tunnel for injection at the server. It
@@ -64,9 +64,10 @@ The packet bridge caps in-flight flows at 128 and pending uploads at 64 KiB
 per flow and 3 MiB in aggregate. It releases receive-window credit after the
 carrier has consumed the upload. A slow or overloaded stream can be reset
 independently. An origin that has finished and is still waiting for device EOF
-releases its bridge flow after 30 seconds. Liveness uses 12-second PING intervals and reconnect backoff
-with jitter. The limits are engineering defaults. Physical device memory and
-energy measurements remain required before tuning or releasing a beta.
+releases its bridge flow after 30 seconds. Liveness uses 12-second PING
+intervals and reconnect backoff with jitter. The limits are engineering
+defaults. Physical device memory and energy measurements remain required
+before tuning or releasing a beta.
 
 The core isolates stream and carrier failures. The reference destination EOF
 releases both sides of its TCP stream, which limits origin half-close
