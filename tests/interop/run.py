@@ -343,7 +343,8 @@ async def swift_checks(relay_port, echo_port, refused_port, container):
     package_path = ROOT / "ios/Packages/SatmuxCore"
     if container:
         command = [
-            "podman", "run", "--rm", "--network", "host", "--security-opt", "label=disable",
+            "podman", "run", "--rm", "--timeout", "90", "--network", "host",
+            "--security-opt", "label=disable",
             "-v", f"{ROOT}:/satmux:ro", "-e", "SATMUX_INTEROP_PORT", "-e", "SATMUX_ECHO_PORT",
             "-e", "SATMUX_REFUSED_PORT",
             "docker.io/library/swift:6.2.4", "swift", "test", "--scratch-path", "/tmp/swift-tests",
@@ -361,8 +362,14 @@ async def swift_checks(relay_port, echo_port, refused_port, container):
             raise RuntimeError("Swift interoperability tests failed")
     finally:
         if runner.returncode is None:
-            runner.terminate()
-            await runner.wait()
+            with suppress(ProcessLookupError):
+                runner.terminate()
+            try:
+                await asyncio.wait_for(runner.wait(), 5)
+            except TimeoutError:
+                with suppress(ProcessLookupError):
+                    runner.kill()
+                await runner.wait()
 
 
 async def run(with_swift, container):
