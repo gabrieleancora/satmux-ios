@@ -1,0 +1,41 @@
+#ifndef SATMUX_LWIP_OPTS_H
+#define SATMUX_LWIP_OPTS_H
+#define NO_SYS 1
+#define SYS_LIGHTWEIGHT_PROT 0
+#define LWIP_NETCONN 0
+#define LWIP_SOCKET 0
+#define LWIP_IPV4 1
+#define LWIP_IPV6 1
+#define LWIP_IPV6_AUTOCONFIG 0
+#define LWIP_IPV6_SEND_ROUTER_SOLICIT 0
+#define LWIP_IPV6_MLD 0
+#define LWIP_IPV6_NUM_ADDRESSES 1
+#define LWIP_ICMP 1
+#define LWIP_ICMP6 1
+#define LWIP_ARP 0
+#define LWIP_ETHERNET 0
+#define LWIP_UDP 0
+#define LWIP_DNS 0
+#define LWIP_DHCP 0
+#define LWIP_RAW 0
+#define LWIP_TCP 1
+#define TCP_MSS 1220
+#define TCP_WND (16 * TCP_MSS)
+#define TCP_SND_BUF (16 * TCP_MSS)
+#define TCP_LISTEN_BACKLOG 1
+#define SO_REUSE 1
+#define TCP_QUEUE_OOSEQ 0
+#define LWIP_TCP_PCB_NUM_EXT_ARGS 1
+#define MEMP_NUM_TCP_PCB 192
+#define MEMP_NUM_TCP_PCB_LISTEN 128
+#define MEMP_NUM_TCP_SEG 1024
+#define PBUF_POOL_SIZE 128
+#define MEM_SIZE (4 * 1024 * 1024)
+#define MEM_ALIGNMENT 8
+#define IP_REASSEMBLY 0
+#define IP_FRAG 0
+#define LWIP_IPV6_REASS 0
+#define LWIP_IPV6_FRAG 0
+#define LWIP_NETIF_LOOPBACK 0
+#define LWIP_STATS 0
+#endif
