@@ -85,6 +85,23 @@ are small. Use repeated runs and representative device conditions for
 product decisions. The Linux tests cannot select the mobile carrier default
 or establish iOS performance.
 
+## GitHub Actions iOS build
+
+On 2026-12-27 the unsigned Release device build passed using macOS 15,
+Xcode 16.4 (16F6), and the iOS 18.5 SDK at commit
+`f0b84a272f6809024a639ea490f502e1224ff950`. The app and its embedded
+Packet Tunnel extension both compiled and linked as arm64 Mach-O
+executables. The [successful run](https://github.com/gabrieleancora/satmux-ios/actions/runs/52118241708)
+uploaded the `Satmux-unsigned` IPA and build logs. The initial SDK build
+exposed Darwin/lwIP IPv6 struct tag collisions, corrected in the private
+lwIP port header without modifying the vendored sources.
+
+The unsigned IPA is not installable on ordinary iOS devices. Signed
+archive/export and physical-device tests remain unverified. Xcode
+reported Swift concurrency warnings in FlowBridge, which should be
+reviewed before migrating the target to Swift 6 language mode.
+See [GitHub Actions build instructions](github-actions.md).
+
 ## Physical device and distribution gates
 
 Xcode and the iOS SDK are unavailable on this Linux PC. Start on a Mac with a
@@ -94,7 +111,7 @@ relay version, and network conditions with each result.
 
 | Gate | Status and next action |
 | --- | --- |
-| Compile and sign | Pending. Open the shared scheme in Xcode, set team and bundle identifier, and build both targets for a real device. |
+| Compile and sign | Unsigned arm64 SDK build passes in GitHub Actions. Configure valid development profiles for both targets, export a signed IPA, and install it on a registered device. |
 | One-flow and background proof | Pending. Connect with one carrier, access a controlled HTTPS origin in Safari and a separate TCP app, then repeat after backgrounding and locking the phone. Correlate relay and origin traffic. |
 | Resolver and route coverage | Pending. Confirm the system DoT destination traverses a Satmux stream over TCP 853, the outer relay socket stays off packetFlow, and IPv4, IPv6, IPv6-only and NAT64 paths follow documented policy. Repeat after Wi-Fi changes. |
 | Unsupported UDP and platform fit | Pending. Capture QUIC attempts and TCP fallback, check UDP-dependent apps, account for system exceptions, and resolve the split-TCP interpretation of TN3120 before beta. |
@@ -103,6 +120,6 @@ relay version, and network conditions with each result.
 | Inflight evaluation | Pending. Check captive portal workflow and blocked relay port, then collect repeated direct, reference desktop, and iOS measurements with 1, 4, 8, and 12 carriers. |
 | Distribution | Pending. Recheck current entitlement, privacy, VPN policy, and App Store review requirements before preparing any submission. |
 
-No physical-device test or iOS build has run in this workspace. The TCP-only
+No signed iOS build or physical-device test has run; the unsigned SDK build is verified in GitHub Actions. The TCP-only
 design drops or rejects unsupported traffic, depending on the adapter and
 packet type. Exact bypass, DNS and QUIC behavior remain device gates.
