@@ -10,3 +10,8 @@ privkey*.pem
 *-key.pem
 *.csr
 *.srl
+build/
+*.p12
+*.mobileprovision
+*.provisionprofile
+*.certSigningRequest

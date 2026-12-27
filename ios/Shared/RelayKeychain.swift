@@ -46,7 +46,7 @@ enum RelayKeychain {
     }
 
     static func deleteAll() throws {
-        try delete(baseQuery())
+        try delete(baseQuery)
     }
 
     private static func delete(_ query: [String: Any]) throws {

@@ -6,8 +6,8 @@ core, and an iPhone and iPad development project. The desktop client exposes
 local SOCKS5 and HTTP proxies. The iOS project uses an embedded packet adapter
 inside a Network Extension.
 
-Continue the iOS build on a Mac with the
-[implementation handoff and macOS checklist](docs/ios/setup.md).
+Build iOS with [GitHub Actions (no local Mac required)](docs/ios/github-actions.md),
+or use the [implementation handoff and macOS checklist](docs/ios/setup.md).
 
 ## Run both apps locally
 

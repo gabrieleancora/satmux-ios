@@ -1,0 +1,101 @@
+name: Satmux iOS
+
+on:
+  push:
+    paths:
+      - 'ios/**'
+      - 'scripts/ci/**'
+      - '.github/workflows/ios.yml'
+  workflow_dispatch:
+    inputs:
+      signed:
+        description: 'Export a device-signed IPA (requires Apple Developer credentials; private repo only)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: satmux-ios-${{ github.ref }}-${{ inputs.signed || false }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Select Xcode
+        shell: bash
+        run: |
+          sudo xcode-select --switch /Applications/Xcode_16.4.app/Contents/Developer
+          xcodebuild -version
+          xcodebuild -showsdks
+          xcodebuild -list -project ios/Satmux.xcodeproj
+
+      - name: Reject signed artifacts in public repositories
+        if: inputs.signed && !github.event.repository.private
+        run: |
+          echo "::error::Device provisioning profiles include device identifiers. Run signed builds in a private repository."
+          exit 1
+
+      - name: Compile app and embedded tunnel without signing
+        if: '!inputs.signed'
+        shell: bash
+        run: |
+          mkdir -p build/logs build/output/Payload
+          xcodebuild -project ios/Satmux.xcodeproj -scheme Satmux \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/satmux-derived" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            ONLY_ACTIVE_ARCH=NO build 2>&1 | tee build/logs/unsigned.log
+          app="$RUNNER_TEMP/satmux-derived/Build/Products/Release-iphoneos/Satmux.app"
+          test -f "$app/Satmux"
+          test -f "$app/PlugIns/SatmuxTunnel.appex/SatmuxTunnel"
+          file "$app/Satmux" "$app/PlugIns/SatmuxTunnel.appex/SatmuxTunnel"
+          ditto "$app" build/output/Payload/Satmux.app
+          (cd build/output && zip -qry Satmux-unsigned.ipa Payload)
+          rm -rf build/output/Payload
+
+      - name: Export a signed development IPA
+        if: inputs.signed && github.event.repository.private
+        shell: bash
+        env:
+          SATMUX_TEAM_ID: ${{ vars.SATMUX_TEAM_ID }}
+          SATMUX_BUNDLE_ID: ${{ vars.SATMUX_BUNDLE_ID }}
+          IOS_CERTIFICATE_BASE64: ${{ secrets.IOS_CERTIFICATE_BASE64 }}
+          IOS_CERTIFICATE_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
+          IOS_APP_PROFILE_BASE64: ${{ secrets.IOS_APP_PROFILE_BASE64 }}
+          IOS_TUNNEL_PROFILE_BASE64: ${{ secrets.IOS_TUNNEL_PROFILE_BASE64 }}
+        run: bash scripts/ci/ios-sign.sh
+
+      - name: Upload unsigned artifact (not installable)
+        if: '!inputs.signed'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Satmux-unsigned
+          path: build/output/Satmux-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload device-signed IPA
+        if: inputs.signed && github.event.repository.private
+        uses: actions/upload-artifact@v4
+        with:
+          name: Satmux-development
+          path: build/output/*.ipa
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Satmux-build-logs
+          path: build/logs/
+          if-no-files-found: ignore
+          retention-days: 7
